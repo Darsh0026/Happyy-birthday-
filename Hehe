@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vintage Memory Album for Ashi ✨</title>
+  <style>
+    :root {
+      --bg-vintage: #1c1815;
+      --paper: #f4ebd9;
+      --paper-text: #2b231d;
+      --accent-sepia: #c86d51;
+      --border-color: rgba(212, 180, 131, 0.3);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-vintage);
+      color: var(--paper);
+      font-family: 'Courier New', Courier, monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Film Grain Overlay Effect */
+    .grain-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(0,0,0,0) 60%, rgba(0,0,0,0.6) 100%),
+                  repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 2px);
+      z-index: 10;
+    }
+
+    /* Progress Indicator */
+    .slide-counter {
+      position: fixed;
+      top: 20px;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: #d4b483;
+      z-index: 20;
+    }
+
+    /* Main Slideshow Container */
+    .slideshow-container {
+      position: relative;
+      width: 90vw;
+      max-width: 550px;
+      height: 75vh;
+      max-height: 650px;
+      cursor: pointer;
+    }
+
+    /* Vintage Slide Frame */
+    .slide {
+      position: absolute;
+      inset: 0;
+      background: var(--paper);
+      color: var(--paper-text);
+      border-radius: 4px;
+      padding: 18px 18px 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8), inset 0 0 50px rgba(180, 140, 90, 0.2);
+      border: 1px solid #d4b483;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: scale(0.95) rotate(-1deg);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      pointer-events: none;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+      pointer-events: auto;
+      z-index: 5;
+    }
+
+    /* Slide Header & Media */
+    .slide-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed var(--paper-text);
+      padding-bottom: 6px;
+      color: #3d2e24;
+    }
+
+    .image-frame {
+      flex: 1;
+      width: 100%;
+      background: #000;
+      border: 8px solid #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: sepia(0.25) contrast(1.05) brightness(0.95);
+    }
+
+    .slide-caption {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: #4a3b32;
+      text-align: center;
+    }
+
+    /* Clickable Controls Footer */
+    .controls-hint {
+      position: fixed;
+      bottom: 20px;
+      font-size: 0.8rem;
+      color: #8c7863;
+      letter-spacing: 1px;
+      z-index: 20;
+    }
+
+    /* Audio Player Custom Styling */
+    audio {
+      width: 100%;
+      margin-top: 15px;
+      filter: sepia(0.8) opacity(0.8);
+    }
+
+    /* Details Summary Vintage Accordion */
+    details {
+      margin-top: 10px;
+      background: rgba(0,0,0,0.05);
+      padding: 8px;
+      border-radius: 4px;
+    }
+    details summary {
+      cursor: pointer;
+      font-weight: bold;
+      color: var(--accent-sepia);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grain-overlay"></div>
+  <div class="slide-counter" id="counter">01 / 07</div>
+
+  <div class="slideshow-container" onclick="nextSlide()">
+
+    <!-- Slide 1: Welcome -->
+    <div class="slide active">
+      <div class="slide-title">✦ A Vintage Letter for Ashi</div>
+      <div class="image-frame" style="background: #e8ded0; display: flex; flex-direction: column; justify-content: center; padding: 20px; text-align: center;">
+        <h2 style="font-family: Georgia, serif; font-size: 1.8rem; margin-bottom: 10px; color: #2b231d;">Happy Birthday!</h2>
+        <p style="font-size: 0.9rem; color: #5a4a3e; line-height: 1.6;">Tap anywhere to flip through this memory album...</p>
+      </div>
+      <div class="slide-caption">An archived collection of moments & secrets.</div>
+    </div>
+
+    <!-- Slide 2: Rio -->
+    <div class="slide">
+      <div class="slide-title">🐱 Chapter I: Rio</div>
+      <div class="image-frame">
+        <img src="rio.webp" alt="Rio the cat" onerror="this.src='https://via.placeholder.com/500x500?text=Rio+The+Cat'">
+      </div>
+      <div class="slide-caption">Officially promoted to mascot status. No objections accepted.</div>
+    </div>
+
+    <!-- Slide 3: Spidey I -->
+    <div class="slide">
+      <div class="slide-title">🕷️ Spidey Masterpiece I</div>
+      <div class="image-frame">
+        <img src="spidey-1.webp" alt="Spidey artwork 1" onerror="this.src='https://via.placeholder.com/500x500?text=Spidey+Masterpiece+I'">
+      </div>
+      <div class="slide-caption">Across the Spider-Verse appreciation section.</div>
+    </div>
+
+    <!-- Slide 4: Spidey II -->
+    <div class="slide">
+      <div class="slide-title">🕷️ Spidey Masterpiece II</div>
+      <div class="image-frame">
+        <img src="spidey-2.webp" alt="Spidey artwork 2" onerror="this.src='https://via.placeholder.com/500x500?text=Spidey+Masterpiece+II'">
+      </div>
+      <div class="slide-caption">The web-slinger bouquet vault.</div>
+    </div>
+
+    <!-- Slide 5: Archives -->
+    <div class="slide">
+      <div class="slide-title">✍️ Archived Doodle & Bouquet</div>
+      <div class="image-frame" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #fff; padding: 4px;">
+        <img src="old-doodle.webp" alt="Old Doodle" style="height: 100%;" onerror="this.src='https://via.placeholder.com/250x400?text=Doodle'">
+        <img src="old-bouquet.webp" alt="Old Bouquet" style="height: 100%;" onerror="this.src='https://via.placeholder.com/250x400?text=Bouquet'">
+      </div>
+      <div class="slide-caption">Archived memories from before that deserved a place here.</div>
+    </div>
+
+    <!-- Slide 6: Voice Note & Tiny Lore -->
+    <div class="slide">
+      <div class="slide-title">🎙️ Audio & Hidden Memory</div>
+      <div class="image-frame" style="background: #e8ded0; flex-direction: column; justify-content: center; padding: 15px;">
+        <p style="margin-bottom: 8px; font-weight: bold; text-align: center;">Press play for voice message:</p>
+        <audio controls onclick="event.stopPropagation()">
+          <source src="voice-note.mp3" type="audio/mpeg">
+        </audio>
+        
+        <details style="width: 100%; margin-top: 20px;" onclick="event.stopPropagation()">
+          <summary>👀 Uncover Tiny Lore Screenshot</summary>
+          <img src="tiny-lore.webp" alt="Tiny Lore" style="width: 100%; margin-top: 8px; border-radius: 4px;" onerror="this.src='https://via.placeholder.com/400x200?text=Tiny+Lore'">
+        </details>
+      </div>
+      <div class="slide-caption">Listen to your audio transmission above.</div>
+    </div>
+
+    <!-- Slide 7: Secret Note -->
+    <div class="slide">
+      <div class="slide-title">💙 Secret Birthday Note</div>
+      <div class="image-frame" style="background: #e8ded0; padding: 20px; display: flex; flex-direction: column; justify-content: center; text-align: center;">
+        <p style="font-family: Georgia, serif; font-size: 1.05rem; line-height: 1.6; color: #2b231d;">
+          "Happy Birthday Ashi! Hope you enjoyed flipping through this tiny vintage archive. Have an incredible year ahead!"
+        </p>
+      </div>
+      <div class="slide-caption">Tap to restart from the beginning.</div>
+    </div>
+
+  </div>
+
+  <div class="controls-hint">[ TAP ANYWHERE TO ADVANCE ]</div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('counter');
+
+    function updateCounter() {
+      const total = String(slides.length).padStart(2, '0');
+      const current = String(currentSlide + 1).padStart(2, '0');
+      counter.innerText = `${current} / ${total}`;
+    }
+
+    function nextSlide() {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+      updateCounter();
+    }
+
+    // Allow keyboard arrow keys navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        slides[currentSlide].classList.add('active');
+        updateCounter();
+      }
+    });
+
+    updateCounter();
+  </script>
+</body>
+</html>
